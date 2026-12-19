@@ -1,0 +1,7 @@
+{
+  "backtest": {
+    "eventTitle": "Backtest completed",
+    "eventDescription": "Backtest completed",
+    "eventPriceUsd": 0.01
+  }
+}

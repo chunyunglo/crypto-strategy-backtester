@@ -1,0 +1,217 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "status",
+        "example": "ok"
+      },
+      "strategy": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "strategy",
+        "example": "buyAndHold"
+      },
+      "periods": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "periods",
+        "example": 2
+      },
+      "totalReturnPct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "totalReturnPct",
+        "example": 21
+      },
+      "annualizedReturnPct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "annualizedReturnPct",
+        "example": 128330558031338770
+      },
+      "annualizedVolatilityPct": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "annualizedVolatilityPct",
+        "example": null
+      },
+      "sharpeRatio": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "sharpeRatio",
+        "example": null
+      },
+      "maxDrawdownPct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "maxDrawdownPct",
+        "example": 0
+      },
+      "trades": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "trades",
+        "example": 1
+      },
+      "winRatePct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "winRatePct",
+        "example": 100
+      },
+      "buyAndHoldReturnPct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "buyAndHoldReturnPct",
+        "example": 21
+      },
+      "probabilisticSharpeRatio": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "probabilisticSharpeRatio",
+        "example": null
+      },
+      "deflatedSharpeRatio": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "deflatedSharpeRatio",
+        "example": null
+      },
+      "numTrials": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "numTrials",
+        "example": 1
+      },
+      "verdict": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "verdict",
+        "example": "insufficient_data"
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "note",
+        "example": "Strategy returns have zero variance, so Sharpe ratios are not defined."
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "strategy",
+          "periods",
+          "totalReturnPct",
+          "annualizedReturnPct",
+          "annualizedVolatilityPct",
+          "sharpeRatio",
+          "maxDrawdownPct",
+          "trades",
+          "winRatePct",
+          "buyAndHoldReturnPct",
+          "probabilisticSharpeRatio",
+          "deflatedSharpeRatio",
+          "numTrials",
+          "verdict",
+          "note"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "strategy": {
+            "label": "strategy"
+          },
+          "periods": {
+            "label": "periods"
+          },
+          "totalReturnPct": {
+            "label": "totalReturnPct"
+          },
+          "annualizedReturnPct": {
+            "label": "annualizedReturnPct"
+          },
+          "annualizedVolatilityPct": {
+            "label": "annualizedVolatilityPct"
+          },
+          "sharpeRatio": {
+            "label": "sharpeRatio"
+          },
+          "maxDrawdownPct": {
+            "label": "maxDrawdownPct"
+          },
+          "trades": {
+            "label": "trades"
+          },
+          "winRatePct": {
+            "label": "winRatePct"
+          },
+          "buyAndHoldReturnPct": {
+            "label": "buyAndHoldReturnPct"
+          },
+          "probabilisticSharpeRatio": {
+            "label": "probabilisticSharpeRatio"
+          },
+          "deflatedSharpeRatio": {
+            "label": "deflatedSharpeRatio"
+          },
+          "numTrials": {
+            "label": "numTrials"
+          },
+          "verdict": {
+            "label": "verdict"
+          },
+          "note": {
+            "label": "note"
+          }
+        }
+      }
+    }
+  }
+}
