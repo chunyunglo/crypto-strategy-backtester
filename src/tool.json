@@ -1,0 +1,75 @@
+{
+  "name": "crypto-strategy-backtester",
+  "description": "Backtest SMA-cross, momentum or buy-and-hold on a crypto price series you supply. Look-ahead-safe, fees included, returns drawdown, Sharpe, Probabilistic and Deflated Sharpe Ratio.",
+  "pricing": {
+    "event": "backtest",
+    "title": "Backtest completed",
+    "usd": 0.01,
+    "per": "run"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "prices": {
+        "title": "Closing prices",
+        "type": "array",
+        "description": "Chronological closing prices, oldest first. A JSON array of positive numbers (or one string of numbers separated by commas/spaces). 3 to 100000 values."
+      },
+      "strategy": {
+        "title": "Strategy",
+        "type": "string",
+        "enum": [
+          "smaCross",
+          "momentum",
+          "buyAndHold"
+        ],
+        "default": "smaCross",
+        "description": "smaCross = long when fast SMA is above slow SMA; momentum = long when price is above the price lookback bars ago; buyAndHold = always long. Otherwise flat (cash). Signals use data up to bar t and are traded on the next bar (no look-ahead)."
+      },
+      "fastWindow": {
+        "title": "Fast SMA window",
+        "type": "integer",
+        "default": 10,
+        "description": "smaCross only. Integer 1-5000, must be smaller than the slow window."
+      },
+      "slowWindow": {
+        "title": "Slow SMA window",
+        "type": "integer",
+        "default": 30,
+        "description": "smaCross only. Integer 2-5000, must be larger than the fast window."
+      },
+      "lookback": {
+        "title": "Momentum lookback",
+        "type": "integer",
+        "default": 20,
+        "description": "momentum only. Integer 1-5000 bars."
+      },
+      "feeBps": {
+        "title": "Fee per position change (bps)",
+        "type": "number",
+        "default": 10,
+        "description": "Cost charged on every entry and exit, in basis points (100 bps = 1%). Number from 0 to 1000."
+      },
+      "periodsPerYear": {
+        "title": "Periods per year",
+        "type": "integer",
+        "default": 365,
+        "description": "Bars per year used to annualize. 365 for daily crypto bars, 8760 for hourly, 52 for weekly. Integer 1-100000."
+      },
+      "numTrials": {
+        "title": "Number of strategy trials tried",
+        "type": "integer",
+        "default": 1,
+        "description": "How many strategy variants/parameter sets you tested before choosing this one. Used for the Deflated Sharpe Ratio. Integer 1-100000. 1 means no deflation."
+      },
+      "trialSharpeVariance": {
+        "title": "Variance of trial Sharpe ratios (optional)",
+        "type": "number",
+        "description": "Optional. Variance of the per-period (not annualized) Sharpe ratios across your trials. Must be greater than 0. If omitted and numTrials is above 1, 1/T is assumed."
+      }
+    },
+    "required": [
+      "prices"
+    ]
+  }
+}
