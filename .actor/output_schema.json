@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Crypto Strategy Backtester with Deflated Sharpe",
+  "description": "Backtest SMA-cross, momentum or buy-and-hold on a crypto price series you supply. Look-ahead-safe, fees included, returns drawdown, Sharpe, Probabilistic and Deflated Sharpe Ratio.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

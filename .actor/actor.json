@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "crypto-strategy-backtester",
+  "title": "Crypto Backtester: Trading Strategy & Sharpe Ratio",
+  "description": "Backtest SMA-cross, momentum or buy-and-hold on a crypto price series you supply. Look-ahead-safe, fees included, returns drawdown, Sharpe, Probabilistic and Deflated Sharpe Ratio.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "readme": "../README.md"
+}
